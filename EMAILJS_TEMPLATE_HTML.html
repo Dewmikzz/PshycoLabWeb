@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @media (max-width: 600px) {
+            body {
+                margin: 0 !important;
+                padding: 10px !important;
+            }
+            .container {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            .header {
+                padding: 20px 15px !important;
+            }
+            .header-title {
+                font-size: 20px !important;
+            }
+            .header-subtitle {
+                font-size: 12px !important;
+            }
+            .content {
+                padding: 20px 15px !important;
+            }
+            .intro-message {
+                font-size: 13px !important;
+                margin-bottom: 20px !important;
+            }
+            .message-card {
+                padding: 15px 0 !important;
+            }
+            .avatar-cell {
+                padding-right: 10px !important;
+            }
+            .avatar-circle {
+                width: 45px !important;
+                height: 45px !important;
+                font-size: 28px !important;
+            }
+            .sender-name {
+                font-size: 15px !important;
+            }
+            .sender-email {
+                font-size: 11px !important;
+            }
+            .sender-time {
+                font-size: 11px !important;
+            }
+            .message-text {
+                font-size: 13px !important;
+                padding: 12px !important;
+                margin-top: 12px !important;
+            }
+            .action-section {
+                margin-top: 20px !important;
+                padding: 15px !important;
+            }
+            .action-label {
+                font-size: 11px !important;
+                margin-bottom: 6px !important;
+            }
+            .action-text {
+                font-size: 12px !important;
+            }
+            .reply-button {
+                padding: 10px 16px !important;
+                font-size: 12px !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+            .footer {
+                padding: 15px !important;
+                font-size: 11px !important;
+            }
+            .footer-text {
+                margin-bottom: 8px !important;
+            }
+            .footer-copyright {
+                font-size: 10px !important;
+            }
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f8f9fa;">
+    <div style="
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        font-size: 13px;
+        background-color: #f8f9fa;
+        padding: 20px;
+    ">
+        <!-- Container -->
+        <div style="
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            width: 100%;
+        ">
+            
+            <!-- Header Section -->
+            <div style="
+                background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+                padding: 30px 20px;
+                text-align: center;
+            ">
+                <div class="header-title" style="
+                    font-size: 24px;
+                    font-weight: 700;
+                    color: #ffffff;
+                    margin: 0;
+                ">
+                    📬 New Message Received
+                </div>
+                <div class="header-subtitle" style="
+                    font-size: 13px;
+                    color: rgba(255, 255, 255, 0.8);
+                    margin-top: 8px;
+                ">
+                    A message from your website contact form
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="content" style="padding: 30px 20px;">
+                
+                <!-- Intro Message -->
+                <div class="intro-message" style="
+                    color: #555;
+                    font-size: 14px;
+                    margin-bottom: 25px;
+                    line-height: 1.6;
+                ">
+                    A message by <strong style="color: #1e3c72;">{{from_name}}</strong> has been received. Kindly respond at your earliest convenience.
+                </div>
+
+                <!-- Message Card -->
+                <div class="message-card" style="
+                    margin-top: 20px;
+                    padding: 20px 0;
+                    border-width: 1px 0;
+                    border-style: dashed;
+                    border-color: #e0e7ff;
+                ">
+                    <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <!-- Avatar -->
+                            <td class="avatar-cell" style="vertical-align: top; padding-right: 15px; width: auto;">
+                                <div class="avatar-circle" style="
+                                    padding: 10px;
+                                    background: linear-gradient(135deg, #cffafe 0%, #e0f2fe 100%);
+                                    border-radius: 8px;
+                                    font-size: 32px;
+                                    width: 50px;
+                                    height: 50px;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    flex-shrink: 0;
+                                " role="img">
+                                    👤
+                                </div>
+                            </td>
+                            
+                            <!-- Content -->
+                            <td style="vertical-align: top; width: 100%;">
+                                <div class="sender-name" style="color: #1e3c72; font-size: 16px; font-weight: 600; margin: 0; word-break: break-word;">
+                                    {{from_name}}
+                                </div>
+                                <div class="sender-email" style="
+                                    color: #06b6d4;
+                                    font-size: 12px;
+                                    margin-top: 4px;
+                                    font-weight: 500;
+                                    word-break: break-all;
+                                ">
+                                    {{from_email}}
+                                </div>
+                                <div class="sender-time" style="
+                                    color: #999;
+                                    font-size: 12px;
+                                    margin-top: 6px;
+                                ">
+                                    Just now
+                                </div>
+                                
+                                <!-- Message Text -->
+                                <div class="message-text" style="
+                                    font-size: 14px;
+                                    color: #333;
+                                    line-height: 1.8;
+                                    margin-top: 15px;
+                                    background-color: #f8fafc;
+                                    padding: 15px;
+                                    border-radius: 8px;
+                                    border-left: 3px solid #06b6d4;
+                                    white-space: pre-wrap;
+                                    word-wrap: break-word;
+                                    overflow-wrap: break-word;
+                                ">
+                                    {{message}}
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Action Section -->
+                <div class="action-section" style="
+                    margin-top: 25px;
+                    padding: 20px;
+                    background-color: #f0fdf4;
+                    border-left: 4px solid #16a34a;
+                    border-radius: 6px;
+                ">
+                    <div class="action-label" style="
+                        font-size: 12px;
+                        color: #16a34a;
+                        font-weight: 600;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                        margin-bottom: 8px;
+                    ">
+                        ✅ Quick Actions
+                    </div>
+                    <div class="action-text" style="
+                        font-size: 13px;
+                        color: #333;
+                        line-height: 1.6;
+                    ">
+                        Click below to reply directly to <strong>{{from_email}}</strong>
+                    </div>
+                    <div style="margin-top: 12px;">
+                        <a href="mailto:{{from_email}}" class="reply-button" style="
+                            display: inline-block;
+                            padding: 10px 18px;
+                            background-color: #16a34a;
+                            color: white;
+                            text-decoration: none;
+                            border-radius: 6px;
+                            font-weight: 600;
+                            font-size: 13px;
+                            transition: background-color 0.2s ease;
+                        ">
+                            📧 Reply Now
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="footer" style="
+                background-color: #f8fafc;
+                padding: 20px;
+                text-align: center;
+                border-top: 1px solid #e2e8f0;
+                font-size: 12px;
+                color: #999;
+            ">
+                <div class="footer-text" style="margin-bottom: 10px;">
+                    This is an automated email from <strong style="color: #1e3c72;">{{to_name}}</strong> contact form
+                </div>
+                <div class="footer-copyright" style="font-size: 11px; color: #bbb;">
+                    © {{to_name}} • All Rights Reserved
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Spacer -->
+        <div style="height: 20px;"></div>
+
+    </div>
+</body>
+</html>

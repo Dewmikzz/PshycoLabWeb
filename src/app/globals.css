@@ -1,33 +1,99 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+    --background: 215 50% 10%;
+    --foreground: 215 50% 98%;
+    --card: 215 50% 12%;
+    --card-foreground: 215 50% 98%;
+    --popover: 215 50% 10%;
+    --popover-foreground: 215 50% 98%;
+    /* Lime Green Primary */
+    --primary: 84 81% 44%;
+    --primary-foreground: 215 50% 10%;
+    /* Deep Navy Secondary */
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 215 50% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 84 81% 44%;
+    --accent-foreground: 215 50% 10%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 215 50% 98%;
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 84 81% 44%;
+    --radius: 0.5rem;
+  }
+ 
+  /* Light Mode if toggled, reversing roles */
+  .dark {
+    /* Actually base is already dark blue, so we can keep .dark same or adjust if we want "light mode" to be white */
+    /* The user asked for specific colors. Usually "IT Company" implies dark mode default. */
+    /* Let's configure .light (default :root above is dark) or use .dark for dark mode specifically */
+    /* Standard shadcn uses :root as light mode. I will swap to make :root Light and .dark Dark consistent with typical toggles */
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+@layer base {
+  :root {
+    /* LIGHT MODE */
+    --background: 0 0% 100%;
+    --foreground: 215 50% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 50% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 50% 10%;
+    /* Royal Blue Primary */
+    --primary: 224 64% 33%;
+    --primary-foreground: 0 0% 100%;
+    /* Lime Green Secondary */
+    --secondary: 84 81% 90%;
+    --secondary-foreground: 224 64% 33%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 84 81% 90%;
+    --accent-foreground: 224 64% 33%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 224 64% 33%;
+    --radius: 0.5rem;
+  }
+ 
+  .dark {
+    /* DARK MODE */
+    --background: 215 50% 10%; /* Deep Navy */
+    --foreground: 210 40% 98%;
+    --card: 215 50% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 215 50% 10%;
+    --popover-foreground: 210 40% 98%;
+    /* Lime Green Primary */
+    --primary: 84 81% 44%;
+    --primary-foreground: 215 50% 10%; /* Dark text on bright button */
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 17%; /* Contrast needed */
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 84 81% 44%;
+  }
 }
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }

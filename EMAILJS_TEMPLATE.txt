@@ -1,0 +1,23 @@
+Subject: New Contact Form Submission from {{from_name}}
+
+---
+
+Hi Pshyco Lab Team,
+
+You have received a new message from your website contact form.
+
+**Sender Details:**
+Name: {{from_name}}
+Email: {{from_email}}
+
+**Message:**
+{{message}}
+
+---
+
+**Next Steps:**
+Please reply to {{from_email}} to continue the conversation.
+
+---
+
+This email was sent from your Pshyco Lab website contact form.
